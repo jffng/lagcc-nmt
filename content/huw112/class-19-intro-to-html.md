@@ -35,13 +35,11 @@ Neocities is free web hosting. You write the code, upload it, and it's live at y
 2. Do the tutorial: https://neocities.org/tutorial/html/
    - HTML is the content and structure of a page (headings, paragraphs, images, links).
    - CSS is how it looks (fonts, colors, layout). You'll meet it after the basics.
-1. Before you leave: your site is live, and you've changed something on your `index.html` and seen it update.
+3. Before you leave: your site is live, and you've changed something on your `index.html` and seen it update.
 
-### Assignment 4
+### Assignment 4: Portfolio
 
-Build a Neocities website that shows all three of your assignments: poster, comic / photo essay, animation.
-
-- We'll build on today's tutorial on Thursday.
+Build a Neocities website that shows all three of your assignments: poster, comic / photo essay, animation. We'll build on today's tutorial on Thursday.
 
 ### Final Project
 

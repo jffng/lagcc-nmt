@@ -4,8 +4,8 @@ course: huw161
 type: classnotes
 title: Class 14 — Style Tiles
 term: Fall 2026
-date: 2026-11-05T00:00:00.000Z
-order: 14
+date: 2026-11-19T00:00:00.000Z
+order: 16
 slug: class-14-style-tiles
 ---
 
@@ -21,7 +21,6 @@ slug: class-14-style-tiles
 https://www.youtube.com/watch?v=8G9pnE0bnfE 
 
 ## Contrast ratios
-
 
 
 ## Art direction
