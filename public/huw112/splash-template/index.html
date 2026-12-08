@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!--
+  HUW112 SPLASH PAGE TEMPLATE
+  ---------------------------------------------------------------
+  A one-page "link in bio" site for Neocities. Everything is in this
+  one file: HTML (what's on the page) and CSS (how it looks, inside
+  the <style> tag). Comments like this one don't show on the page.
+
+  HOW TO USE
+    1. On Neocities, click "Edit" on index.html and paste this whole file.
+    2. Upload your images (Neocities dashboard → "Upload"). Make an
+       "images" folder first so paths like images/header.jpg work.
+    3. Search this file for "CHANGE" — those are the spots to edit.
+
+  CHECKLIST
+    [ ] Name and tagline
+    [ ] Header image
+    [ ] Font
+    [ ] Colors and glow (the SETTINGS block in <style>)
+    [ ] Background image
+    [ ] Links (your real accounts)
+    [ ] Assignment links
+    [ ] Your own picture in the gallery
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name</title> <!-- CHANGE: the text on the browser tab -->
+
+  <!-- CUSTOM FONT
+       This loads two fonts (News Cycle and Instrument Sans) from Google Fonts. To use a different one:
+       1. Go to fonts.google.com and pick a font.
+       2. Copy its <link> tag and replace the one below (or edit the names).
+       3. Update --font-heading / --font-body in the SETTINGS block below.
+       Try: Pacifico, Press Start 2P, Bebas Neue, Caveat, Space Mono. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Instrument+Sans:wght@400;700&display=swap">
+
+  <style>
+    /* ---------- SETTINGS ----------
+       Change these first. Everything below uses them. */
+    :root {
+      --font-heading: "News Cycle", sans-serif;       /* big title font */
+      --font-body: "Instrument Sans", sans-serif;         /* everything else */
+      --bg: #d4d4d4;                             /* page color (shows if no background image) */
+      --text: #0a0a0a;                           /* text color: near-black, easy to read on a light gray photo */
+      --button-bg: #ffffff;                      /* link button color */
+      --button-text: #0a0a0a;                    /* text and border of the buttons */
+      --glow: #ffffff;                           /* glow color: white lifts black text off busy parts of the photo.
+                                                    For color try #ffe8d6 (peach), #e1ecd8 (sage), #e3dcf5 (lilac) */
+    }
+
+    /* ---------- BASE ---------- */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg);
+      /* A soft glow behind all text keeps it readable over both the light sky and the dark clouds. */
+      text-shadow: 0 0 6px var(--glow), 0 0 14px var(--glow);
+
+      /* BACKGROUND IMAGE (REPEATED / TILED)
+         Upload a picture, then put its path here. By default a background
+         image repeats like tiles, and animated GIFs keep moving.
+         background-size sets how big each tile is (try 80px, 200px, or auto).
+         CHANGE: images/bird.gif → images/yourpicture.gif
+         Delete these lines for a plain color background.
+
+         Want ONE big picture instead of tiles? Use these instead:
+           background-repeat: no-repeat;
+           background-size: cover;
+           background-attachment: fixed; */
+      background-image: url("images/clouds.gif");
+      background-size: 240px;
+    }
+
+    /* Images never stick out past the screen. This is the rule that keeps
+       big uploaded photos from breaking your layout. */
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ---------- CENTERED COLUMN ----------
+       max-width limits how wide it gets; margin: 0 auto centers it;
+       text-align: center centers the text inside. */
+    .page {
+      max-width: 544px;
+      margin: 0 auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    /* ---------- HEADER IMAGE ----------
+       A banner across the top. object-fit: cover crops it to fit instead of squishing. */
+    .header-img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      margin: 0 auto 24px;
+    }
+
+    /* ---------- TITLE + GLOW ----------
+       text-shadow: x y blur color. Two shadows with 0 offset make a glow.
+       More blur (the 2nd number) = bigger glow. Delete the line for no glow. */
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow), 0 0 40px var(--glow);
+    }
+    .tagline {
+      margin: 0 0 32px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 48px 0 16px;
+      text-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow);
+    }
+
+    /* ---------- LINKTREE BUTTONS ----------
+       Each <a class="link"> is a full-width button. box-shadow with 0 offset
+       is the glow for boxes. :hover is what happens when the mouse is on it. */
+    .links { display: flex; flex-direction: column; gap: 12px; }
+
+    .link {
+      display: block;
+      padding: 14px 20px;
+      color: var(--button-text);
+      text-decoration: none;
+      text-shadow: none;                         /* no halo on button text: it sits on a solid color */
+      font-weight: 700;
+      background: var(--button-bg);
+      border: 2px solid var(--button-text);
+      /* Square corners. For rounded buttons add: border-radius: 8px; (or 999px for pills) */
+      box-shadow: 0 0 12px var(--glow), 0 0 24px var(--glow);
+      transition: box-shadow 0.2s, transform 0.2s, background 0.2s, color 0.2s;
+    }
+    /* Buttons with an icon: icon and text side by side, centered.
+       The icon is drawn with lines in the text color; 22px is its size. */
+    .link.has-icon { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .icon {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hover flips the colors: black button, white text. */
+    .link:hover {
+      background: var(--button-text);
+      color: var(--button-bg);
+      box-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow);
+      transform: scale(1.03);
+    }
+
+    /* Assignment buttons: same look, but with a small description line. */
+    .link small { display: block; font-size: 14px; font-weight: 500; }
+
+    /* ---------- GALLERY ----------
+       Shows your uploaded images side by side, stacking on phones.
+       Want a glow on the images too? Uncomment the filter line. */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); gap: 16px; }
+    .gallery img {
+      width: 100%;
+      border: 2px solid var(--text);
+      /* filter: drop-shadow(0 0 10px var(--glow)); */
+    }
+    figcaption { font-size: 14px; margin-top: 6px; }
+    figure { margin: 0; }
+
+    /* ---------- CONTENT BOX ----------
+       Spacing around your content. It has no background, so the page background shows through.
+       Want a backing for readability? Add: background: color-mix(in srgb, var(--bg) 70%, transparent); */
+    .panel {
+      padding: 24px 16px 32px;
+      margin-bottom: 24px;
+    }
+
+    footer { margin-top: 32px; font-size: 14px; }
+
+    /* ---------- TRY ME: OLD-WEB TRICKS ----------
+       Each trick below is switched off. To turn one on, delete the line that
+       says only "/*" above its code and the line that says only "*" + "/" below it. */
+
+    /* 1. HARD SHADOW BUTTONS
+       A shadow with no blur and an offset looks chunky and retro.
+       On hover the button slides onto its shadow, like it's being pressed. */
+    .link {
+      box-shadow: 6px 6px 0 var(--button-text);
+    }
+    .link:hover {
+      transform: translate(6px, 6px);
+      box-shadow: 0 0 0 var(--button-text);
+    }
+    
+    /* 2. CUSTOM CURSOR
+       Upload a small image to your images folder. Browsers ignore cursor images bigger
+       than 128 px, and ~32 px works best. Animated GIFs won't animate as cursors.
+       The "a" selector is needed too: links set their own pointer-hand cursor.
+       "auto" is the normal cursor, used if your image doesn't load. */
+    a {
+      cursor: url("images/cursor.png"), auto;
+    }
+
+    /* 3. STICKER
+       Pairs with the <img class="sticker"> at the bottom of the HTML (also switched off).
+       position: fixed pins it to the screen corner. rotate() tilts it.
+       z-index: 100 puts it on top of everything else.
+       pointer-events: none lets clicks go through it to what's underneath. */
+    .sticker {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 96px;
+      transform: rotate(-8deg);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER IMAGE
+         src = where the picture is. alt = a text description (for screen readers
+         and if the image fails to load). CHANGE both. -->
+    <img class="header-img" src="images/theman.jpg" alt="A meme that reads you dropped your crown, king with a trash can lid under it">
+
+    <div class="panel">
+      <!-- NAME + TAGLINE. CHANGE -->
+      <h1>Jeff Ong</h1>
+      <p class="tagline">teacher · LaGuardia Community College</p>
+
+      <nav class="links">
+        <!-- Each icon is an inline <svg>. It uses stroke="currentColor", so it
+             automatically matches the button's text color. Delete the <svg> to remove an icon.
+             These are simple drawings, not the official logos. -->
+        <a class="link has-icon" href="https://instagram.com/yourname">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a class="link has-icon" href="https://youtube.com/@yourname">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+          YouTube
+        </a>
+        <a class="link has-icon" href="https://tiktok.com/@yourname">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v11a4.5 4.5 0 1 1-4.5-4.5M15 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
+          TikTok
+        </a>
+        <a class="link" href="mailto:you@example.com">Email me</a>
+        <a class="link" href="">Something else!</a>
+      </nav>
+
+      <h2>My HUW 112 Work</h2>
+      <nav class="links">
+        <a class="link" href="#">Poster <small>Assignment 1: Poster</small></a>
+        <a class="link" href="comic.html">Comic / Photo Essay <small>Assignment 2: Comic or Photo Essay</small></a>
+        <a class="link" href="#">Animation <small>Assignment 3: Video &amp; Animation</small></a>
+      </nav>
+
+      <!-- GALLERY: UPLOADING AND DISPLAYING IMAGES
+           1. In the Neocities dashboard, click "Upload" and choose your image
+              (or drag it in). Free accounts: images only, 1GB total.
+           2. Tip: keep file names lowercase, no spaces: my-photo.jpg
+           3. Point src at it: <img src="images/my-photo.jpg" alt="what it shows">
+           To show more, copy a whole <figure>...</figure> block. -->
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <figure>
+          <img src="images/crown.jpg" alt="Sample landscape placeholder">
+          <figcaption>Caption for your image</figcaption>
+        </figure>
+        <figure>
+          <img src="images/300mg.jpg" alt="Describe it">
+          <figcaption>Another caption</figcaption>
+        </figure>
+        <figure>
+          <img src="images/heart.jpg" alt="Describe it">
+          <figcaption>Another caption</figcaption>
+        </figure>
+      </div>
+
+      <footer>Made in HUW 112 · LaGuardia Community College</footer>
+    </div>
+
+  </div>
+
+  <img class="sticker" src="images/bird.gif" alt="">
+  
+</body>
+</html>

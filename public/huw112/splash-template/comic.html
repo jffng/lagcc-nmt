@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+  COMIC / PHOTO ESSAY PAGE
+  ---------------------------------------------------------------
+  A second page for your site. It shows one image at a time with
+  Previous / Next buttons (or the arrow keys).
+
+  HOW TO USE
+    1. Export each page of your comic or each photo as its own image.
+       Name them in order, lowercase, no spaces: page-1.jpg, page-2.jpg ...
+    2. Upload them to the "images" folder on Neocities.
+    3. In the PAGES section below, change each img src to your file.
+       To add a page: copy a whole <img> line. To remove one: delete it.
+    4. Upload this file to Neocities as comic.html, then link to it from
+       your splash page: <a class="link" href="comic.html">Comic</a>
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic — Your Name</title> <!-- CHANGE -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Instrument+Sans:wght@400;700&display=swap">
+
+  <style>
+    /* ---------- SETTINGS ----------
+       Keep these the same as your index.html so the pages match. */
+    :root {
+      --font-heading: "News Cycle", sans-serif;
+      --font-body: "Instrument Sans", sans-serif;
+      --bg: #d4d4d4;
+      --text: #0a0a0a;
+      --button-bg: #ffffff;
+      --button-text: #0a0a0a;
+      --glow: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image: url("images/bird.gif");
+      background-size: 120px;
+      text-shadow: 0 0 6px var(--glow), 0 0 14px var(--glow);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    .page { max-width: 544px; margin: 0 auto; padding: 24px 16px 0; text-align: center; }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 24px;
+      text-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow), 0 0 40px var(--glow);
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--button-text);
+      background: var(--button-bg);
+      border: 2px solid var(--button-text);
+      text-decoration: none;
+      text-shadow: none;
+      box-shadow: 0 0 12px var(--glow), 0 0 24px var(--glow);
+      cursor: pointer;
+    }
+    .button:hover { background: var(--button-text); color: var(--button-bg); }
+    .button:disabled { opacity: 0.4; cursor: default; }
+    .button:disabled:hover { background: var(--button-bg); color: var(--button-text); }
+
+    /* ---------- VIEWER ----------
+       Without JavaScript every page is shown stacked, so nothing is hidden.
+       When the script runs it adds the class "slideshow" to .viewer,
+       and then only the page marked .current is visible. */
+    .pages img { margin: 0 auto 16px; border: 2px solid var(--text); }
+    .slideshow .pages img { display: none; margin-bottom: 0; }
+    .slideshow .pages img.current { display: block; }
+
+    .controls {
+      display: none;                 /* hidden until JavaScript turns the slideshow on */
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .slideshow .controls { display: flex; }
+    .counter { min-width: 80px; font-weight: 700; }
+
+    .back { display: inline-block; margin-bottom: 24px; color: var(--text); font-weight: 700; }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <a class="back" href="index.html">← Back</a>
+
+    <!-- TITLE. CHANGE -->
+    <h1>My Comic</h1>
+
+    <div class="viewer" id="viewer">
+
+      <!-- PAGES
+           One <img> per page, in reading order.
+           src = your file, alt = a short description of what's on the page. -->
+      <div class="pages" id="pages">
+        <img src="images/assignment2/1_shimanami.png" alt="Page 1">
+        <img src="images/assignment2/2_shimanami.png" alt="Page 2">
+        <img src="images/assignment2/3_shimanami.png" alt="Page 3">
+        <img src="images/assignment2/4_shimanami.png" alt="Page 4">
+        <img src="images/assignment2/5_shimanami.png" alt="Page 5">
+        <img src="images/assignment2/6_shimanami.png" alt="Page 6">
+        <img src="images/assignment2/7_shimanami.png" alt="Page 7">
+        <img src="images/assignment2/8_shimanami.png" alt="Page 8">
+      </div>
+
+      <!-- CONTROLS: the buttons and the "1 / 3" counter. -->
+      <div class="controls">
+        <button class="button" id="prev" type="button">← Prev</button>
+        <span class="counter" id="counter"></span>
+        <button class="button" id="next" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDESHOW SCRIPT
+       JavaScript makes the page do things. You don't need to change this.
+       How it works:
+         1. Find all the page images.
+         2. Keep track of which one is showing (a number, starting at 0).
+         3. When you click Prev or Next (or press an arrow key), change the
+            number, then show only that image. -->
+  <script>
+    var viewer = document.getElementById("viewer");
+    var pages = document.querySelectorAll("#pages img");
+    var counter = document.getElementById("counter");
+    var prev = document.getElementById("prev");
+    var next = document.getElementById("next");
+    var current = 0;
+
+    function show(n) {
+      current = Math.max(0, Math.min(n, pages.length - 1));   // stay between first and last page
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.toggle("current", i === current);
+      }
+      counter.textContent = (current + 1) + " / " + pages.length;
+      prev.disabled = current === 0;
+      next.disabled = current === pages.length - 1;
+    }
+
+    prev.addEventListener("click", function () { show(current - 1); });
+    next.addEventListener("click", function () { show(current + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    viewer.classList.add("slideshow");   // turn the slideshow on
+    show(0);
+  </script>
+</body>
+</html>

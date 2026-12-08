@@ -41,6 +41,15 @@ Neocities is free web hosting. You write the code, upload it, and it's live at y
 
 Build a Neocities website that shows all three of your assignments: poster, comic / photo essay, animation. We'll build on today's tutorial on Thursday.
 
+### Splash page template
+
+A starter `index.html` for your Neocities site: header image, custom font, linktree-style links, placeholders for your assignments, a background image, a glow effect, and a spot for your own uploaded images.
+
+- Preview and view source: [/huw112/splash-template/index.html](/huw112/splash-template/index.html)
+- Copy the whole file into your Neocities `index.html`, then search it for `CHANGE`.
+- To use your own images: make an `images` folder on Neocities, upload your files into it, then point `src="images/yourfile.jpg"` at them.
+- Swap the glow by changing `--glow` at the top of the `<style>`.
+
 ### Final Project
 
 Revise assignment 2 (comic / photo essay) or 3 (animation). Pick one:
